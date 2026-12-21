@@ -1,0 +1,135 @@
+{
+  "file": "bdx_20.csv",
+  "date_format": "%m-%d-%Y",
+  "mapping": {
+    "Pol Ref": "policy_number",
+    "Assured Name": "insured_name",
+    "Trans Type": "transaction_type",
+    "New or Renewal": "new_renewal",
+    "Processed On": "transaction_date",
+    "Risk Inception Date": "inception_date",
+    "Expiration": "expiry_date",
+    "LOB": "coverage_type",
+    "Claims Made / Occurrence": "claims_basis",
+    "P/X": "primary_excess",
+    "Limit of Liability": "limit",
+    "Excess Of": "attachment",
+    "Deductible/SIR": "deductible",
+    "Our Share": "share_pct",
+    "Occupancy": "industry",
+    "Exposure Basis": "risk_basis",
+    "Exposure Value": "risk_size",
+    "Biz Segment": "account_type",
+    "Street Address": "insured_address",
+    "Risk State": "insured_state",
+    "Postal": "insured_postal_code",
+    "Ccy": "currency",
+    "Written Prem": "gross_premium",
+    "Ctry": "country",
+    "Retail Agent": "broker_name",
+    "Balance Due": "net_premium",
+    "Notes": null,
+    "Binder Ref": null,
+    "Bordereau Month": null
+  },
+  "injected_errors": [
+    {
+      "rule": "expiry_before_inception",
+      "row": 39,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 40,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 25
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 5
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 49
+    },
+    {
+      "rule": "missing_required",
+      "row": 24,
+      "field": "policy_number"
+    },
+    {
+      "rule": "missing_required",
+      "row": 33,
+      "field": "insured_name"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 42,
+      "field": "deductible"
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 26
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 42
+    },
+    {
+      "rule": "invalid_state",
+      "row": 3
+    },
+    {
+      "rule": "invalid_state",
+      "row": 4
+    },
+    {
+      "rule": "postal_code_lost_leading_zero",
+      "row": 13
+    },
+    {
+      "rule": "invalid_postal_code",
+      "row": 48
+    },
+    {
+      "rule": "invalid_postal_code",
+      "row": 41
+    },
+    {
+      "rule": "share_pct_out_of_range",
+      "row": 2
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 19
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 47
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 4
+    },
+    {
+      "rule": "abbreviated_number",
+      "row": 14
+    },
+    {
+      "rule": "abbreviated_number",
+      "row": 46
+    },
+    {
+      "rule": "unmapped_required_field",
+      "row": null,
+      "field": "risk_size_group"
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 53
+    }
+  ]
+}

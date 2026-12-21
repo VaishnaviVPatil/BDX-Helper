@@ -1,0 +1,152 @@
+{
+  "file": "bdx_08.csv",
+  "date_format": "%m/%d/%Y",
+  "mapping": {
+    "Pol Ref": "policy_number",
+    "Named Insured": "insured_name",
+    "Entry Type": "transaction_type",
+    "NB/RN": "new_renewal",
+    "Entry Date": "transaction_date",
+    "Risk Inception Date": "inception_date",
+    "Expiry": "expiry_date",
+    "Cov Type": "coverage_type",
+    "Claims Made / Occurrence": "claims_basis",
+    "Position": "primary_excess",
+    "Occ Limit": "limit",
+    "Underlying Limit": "attachment",
+    "Deductible/SIR": "deductible",
+    "Participation %": "share_pct",
+    "NAICS": "industry",
+    "Exposure Basis": "risk_basis",
+    "Exposure Amt": "risk_size",
+    "Band": "risk_size_group",
+    "Acct Type": "account_type",
+    "Mail Addr": "insured_address",
+    "Mail State": "insured_state",
+    "Mail Zip": "insured_postal_code",
+    "Orig Ccy": "currency",
+    "Written Prem": "gross_premium",
+    "SI (Orig)": "sum_insured",
+    "Country Code": "country",
+    "Agent Name": "broker_name",
+    "Net to Carrier": "net_premium",
+    "Taxes": "tax_amount",
+    "Binder Ref": null,
+    "Created By": null
+  },
+  "injected_errors": [
+    {
+      "rule": "expiry_before_inception",
+      "row": 90,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 85,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 109,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 10,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 59,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 83,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 59
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 80
+    },
+    {
+      "rule": "negative_premium",
+      "row": 51
+    },
+    {
+      "rule": "negative_premium",
+      "row": 78
+    },
+    {
+      "rule": "missing_required",
+      "row": 59,
+      "field": "gross_premium"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 26,
+      "field": "limit"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 113,
+      "field": "limit"
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 108
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 75
+    },
+    {
+      "rule": "invalid_state",
+      "row": 33
+    },
+    {
+      "rule": "postal_code_lost_leading_zero",
+      "row": 78
+    },
+    {
+      "rule": "invalid_postal_code",
+      "row": 81
+    },
+    {
+      "rule": "share_pct_out_of_range",
+      "row": 34
+    },
+    {
+      "rule": "share_pct_out_of_range",
+      "row": 82
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 6
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 37
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 21
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 46
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 116
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 117
+    }
+  ]
+}

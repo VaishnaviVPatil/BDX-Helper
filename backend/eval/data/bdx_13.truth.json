@@ -1,0 +1,164 @@
+{
+  "file": "bdx_13.csv",
+  "date_format": "%m-%d-%Y",
+  "mapping": {
+    "Pol Ref": "policy_number",
+    "Named Insured": "insured_name",
+    "Trans Type": "transaction_type",
+    "New/Ren": "new_renewal",
+    "Entry Date": "transaction_date",
+    "Eff Date": "inception_date",
+    "Policy Expiration": "expiry_date",
+    "LOB": "coverage_type",
+    "Policy Form": "claims_basis",
+    "Prim or Excess": "primary_excess",
+    "Policy Limit": "limit",
+    "Attachment Point": "attachment",
+    "Retention": "deductible",
+    "Our Share": "share_pct",
+    "SIC Code": "industry",
+    "Rating Unit": "risk_basis",
+    "Rating Exposure": "risk_size",
+    "Exposure Band": "risk_size_group",
+    "Acct Type": "account_type",
+    "Street Address": "insured_address",
+    "Risk State": "insured_state",
+    "ZIP Code": "insured_postal_code",
+    "Ccy": "currency",
+    "Gross Premium": "gross_premium",
+    "Agent Name": "broker_name",
+    "SL Tax": "tax_amount",
+    "Acq Cost %": "commission_pct",
+    "TSI": "sum_insured",
+    "Notes": null
+  },
+  "injected_errors": [
+    {
+      "rule": "expiry_before_inception",
+      "row": 54,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 42,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 64,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 22,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 12,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 4,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 46
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 59
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 10
+    },
+    {
+      "rule": "negative_premium",
+      "row": 23
+    },
+    {
+      "rule": "negative_premium",
+      "row": 47
+    },
+    {
+      "rule": "missing_required",
+      "row": 9,
+      "field": "policy_number"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 18,
+      "field": "risk_basis"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 2,
+      "field": "deductible"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 8,
+      "field": "risk_basis"
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 40
+    },
+    {
+      "rule": "invalid_state",
+      "row": 4
+    },
+    {
+      "rule": "postal_code_lost_leading_zero",
+      "row": 14
+    },
+    {
+      "rule": "invalid_postal_code",
+      "row": 44
+    },
+    {
+      "rule": "share_pct_out_of_range",
+      "row": 34
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 51
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 45
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 12
+    },
+    {
+      "rule": "abbreviated_number",
+      "row": 61
+    },
+    {
+      "rule": "abbreviated_number",
+      "row": 10
+    },
+    {
+      "rule": "transaction_date_in_future",
+      "row": 48
+    },
+    {
+      "rule": "invalid_choice",
+      "row": 12,
+      "field": "claims_basis"
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 66
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 67
+    }
+  ]
+}

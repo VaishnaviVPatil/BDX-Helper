@@ -1,0 +1,162 @@
+{
+  "file": "bdx_17.csv",
+  "date_format": "%d-%b-%Y",
+  "mapping": {
+    "POL REF": "policy_number",
+    "INSD NAME": "insured_name",
+    "TRANSACTION": "transaction_type",
+    "NEW OR RENEWAL": "new_renewal",
+    "ACCOUNTING DATE": "transaction_date",
+    "POLICY EFFECTIVE": "inception_date",
+    "EXP DT": "expiry_date",
+    "PRODUCT": "coverage_type",
+    "POLICY FORM": "claims_basis",
+    "PRIM OR EXCESS": "primary_excess",
+    "LIMIT": "limit",
+    "ATTACH PT": "attachment",
+    "DEDUCTIBLE/SIR": "deductible",
+    "INDUSTRY DESC": "industry",
+    "RATING UNIT": "risk_basis",
+    "RATING EXPOSURE": "risk_size",
+    "SIZE BAND": "risk_size_group",
+    "SEGMENT": "account_type",
+    "STREET ADDRESS": "insured_address",
+    "ST": "insured_state",
+    "ZIP5": "insured_postal_code",
+    "CUR": "currency",
+    "GROSS PREMIUM": "gross_premium",
+    "BROKERAGE": "commission_amount",
+    "COMM %": "commission_pct",
+    "TIV": "sum_insured",
+    "NET DUE UW": "net_premium",
+    "TAXES": "tax_amount",
+    "LOCATION (ISO)": "country",
+    "WHOLESALER": "broker_name",
+    "Bordereau Month": null,
+    "Notes": null,
+    "Binder Ref": null
+  },
+  "injected_errors": [
+    {
+      "rule": "expiry_before_inception",
+      "row": 43,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 57,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 3,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 96,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 34,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 24
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 11
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 80
+    },
+    {
+      "rule": "net_premium_mismatch",
+      "row": 94
+    },
+    {
+      "rule": "net_premium_mismatch",
+      "row": 80
+    },
+    {
+      "rule": "negative_premium",
+      "row": 48
+    },
+    {
+      "rule": "missing_required",
+      "row": 44,
+      "field": "policy_number"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 47,
+      "field": "industry"
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 17
+    },
+    {
+      "rule": "invalid_state",
+      "row": 70
+    },
+    {
+      "rule": "postal_code_lost_leading_zero",
+      "row": 69
+    },
+    {
+      "rule": "postal_code_lost_leading_zero",
+      "row": 70
+    },
+    {
+      "rule": "invalid_postal_code",
+      "row": 88
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 14
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 14
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 20
+    },
+    {
+      "rule": "abbreviated_number",
+      "row": 81
+    },
+    {
+      "rule": "transaction_date_in_future",
+      "row": 56
+    },
+    {
+      "rule": "invalid_choice",
+      "row": 46,
+      "field": "claims_basis"
+    },
+    {
+      "rule": "unmapped_required_field",
+      "row": null,
+      "field": "share_pct"
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 99
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 100
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 101
+    }
+  ]
+}

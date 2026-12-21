@@ -1,0 +1,119 @@
+{
+  "file": "bdx_07.xlsx",
+  "date_format": "%Y-%m-%d",
+  "mapping": {
+    "Risk Reference": "policy_number",
+    "Name of Insured": "insured_name",
+    "Entry Type": "transaction_type",
+    "New/Ren": "new_renewal",
+    "Booked Date": "transaction_date",
+    "Policy Effective": "inception_date",
+    "Expiration": "expiry_date",
+    "Line": "coverage_type",
+    "Claims Made / Occurrence": "claims_basis",
+    "Primary/XS": "primary_excess",
+    "Occ Limit": "limit",
+    "XS Point": "attachment",
+    "SIR": "deductible",
+    "Our Share": "share_pct",
+    "Industry Desc": "industry",
+    "Rating Basis": "risk_basis",
+    "Exposure": "risk_size",
+    "Exposure Band": "risk_size_group",
+    "Account Segment": "account_type",
+    "Insd Addr": "insured_address",
+    "State": "insured_state",
+    "Zip": "insured_postal_code",
+    "Ccy": "currency",
+    "Gross Premium": "gross_premium",
+    "Agent Name": "broker_name",
+    "Comm %": "commission_pct",
+    "Comm Amt": "commission_amount",
+    "UMR": null,
+    "Binder Ref": null
+  },
+  "injected_errors": [
+    {
+      "rule": "expiry_before_inception",
+      "row": 11,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 51,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 73
+    },
+    {
+      "rule": "negative_premium",
+      "row": 67
+    },
+    {
+      "rule": "missing_required",
+      "row": 36,
+      "field": "policy_number"
+    },
+    {
+      "rule": "missing_required",
+      "row": 2,
+      "field": "insured_name"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 45,
+      "field": "industry"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 99,
+      "field": "insured_address"
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 76
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 89
+    },
+    {
+      "rule": "invalid_state",
+      "row": 37
+    },
+    {
+      "rule": "postal_code_lost_leading_zero",
+      "row": 55
+    },
+    {
+      "rule": "share_pct_out_of_range",
+      "row": 91
+    },
+    {
+      "rule": "share_pct_out_of_range",
+      "row": 24
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 2
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 102
+    },
+    {
+      "rule": "transaction_date_in_future",
+      "row": 58
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 117
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 118
+    }
+  ]
+}

@@ -1,0 +1,1360 @@
+{
+  "engine": "heuristic",
+  "model": null,
+  "files": 20,
+  "mapping_accuracy": 0.693,
+  "auto_accepted_accuracy": 0.944,
+  "share_sent_to_review": 0.512,
+  "error_detection_recall": 1.0,
+  "totals": {
+    "columns": 619,
+    "correct": 429,
+    "auto": 302,
+    "auto_correct": 285,
+    "review": 317,
+    "injected": 533,
+    "detected": 533
+  },
+  "per_file": [
+    {
+      "file": "bdx_01.csv",
+      "columns": 28,
+      "correct": 20,
+      "accuracy": 0.714,
+      "wrong": [
+        {
+          "column": "Rating Unit",
+          "expected": "risk_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Product",
+          "expected": "coverage_type",
+          "got": "broker_name",
+          "confidence": 0.8
+        },
+        {
+          "column": "Acq Cost",
+          "expected": "commission_amount",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "P/X",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Effective",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Mail Zip",
+          "expected": "insured_postal_code",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Txn Dt",
+          "expected": "transaction_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Basis of Cover",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 24,
+      "detected": 24
+    },
+    {
+      "file": "bdx_02.csv",
+      "columns": 33,
+      "correct": 20,
+      "accuracy": 0.606,
+      "wrong": [
+        {
+          "column": "POSITION",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "ACQ COST",
+          "expected": "commission_amount",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "DED AMT",
+          "expected": "deductible",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "POLICY FORM",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "WHOLESALER",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "MOVEMENT",
+          "expected": "transaction_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "ACCOUNT SEGMENT",
+          "expected": "account_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "RATING UNIT",
+          "expected": "risk_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "CUR",
+          "expected": "currency",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "SI (ORIG)",
+          "expected": "sum_insured",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "COMM %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "RISK STATE",
+          "expected": "insured_state",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "LINE",
+          "expected": "coverage_type",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 32,
+      "detected": 32
+    },
+    {
+      "file": "bdx_03.csv",
+      "columns": 32,
+      "correct": 18,
+      "accuracy": 0.562,
+      "wrong": [
+        {
+          "column": "Txn Dt",
+          "expected": "transaction_date",
+          "got": "transaction_type",
+          "confidence": 0.71
+        },
+        {
+          "column": "Orig Ccy",
+          "expected": "currency",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Claims Made / Occurrence",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Comm %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Mail State",
+          "expected": "insured_state",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Rating Exposure",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Acq Cost",
+          "expected": "commission_amount",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Each Occ Limit",
+          "expected": "limit",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Line",
+          "expected": "coverage_type",
+          "got": "share_pct",
+          "confidence": 1.0
+        },
+        {
+          "column": "Txn",
+          "expected": "transaction_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Retail Agent",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Effective",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Line %",
+          "expected": "share_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Written Prem",
+          "expected": "gross_premium",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 29,
+      "detected": 29
+    },
+    {
+      "file": "bdx_04.csv",
+      "columns": 30,
+      "correct": 23,
+      "accuracy": 0.767,
+      "wrong": [
+        {
+          "column": "Claims Made / Occurrence",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Accounting Date",
+          "expected": "transaction_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Agent Name",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Net to Carrier",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Rating Exposure",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Written Line",
+          "expected": "share_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Entry Type",
+          "expected": "transaction_type",
+          "got": "transaction_date",
+          "confidence": 0.8
+        }
+      ],
+      "injected_errors": 26,
+      "detected": 26
+    },
+    {
+      "file": "bdx_05.csv",
+      "columns": 30,
+      "correct": 21,
+      "accuracy": 0.7,
+      "wrong": [
+        {
+          "column": "Program Type",
+          "expected": "account_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Rating Exposure",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Mail State",
+          "expected": "insured_state",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Written Prem",
+          "expected": "gross_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Each Occ Limit",
+          "expected": "limit",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Retail Agent",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Band",
+          "expected": "risk_size_group",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Position",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "XS Point",
+          "expected": "attachment",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 26,
+      "detected": 26
+    },
+    {
+      "file": "bdx_06.xlsx",
+      "columns": 30,
+      "correct": 22,
+      "accuracy": 0.733,
+      "wrong": [
+        {
+          "column": "SI (Orig)",
+          "expected": "sum_insured",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Trans Date",
+          "expected": "transaction_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Effective",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Line",
+          "expected": "coverage_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Risk State",
+          "expected": "insured_state",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Position",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Acq Cost %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Acq Cost",
+          "expected": "commission_amount",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 26,
+      "detected": 26
+    },
+    {
+      "file": "bdx_07.xlsx",
+      "columns": 29,
+      "correct": 19,
+      "accuracy": 0.655,
+      "wrong": [
+        {
+          "column": "Risk Reference",
+          "expected": "policy_number",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Account Segment",
+          "expected": "account_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Effective",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Line",
+          "expected": "coverage_type",
+          "got": "share_pct",
+          "confidence": 1.0
+        },
+        {
+          "column": "XS Point",
+          "expected": "attachment",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Claims Made / Occurrence",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Our Share",
+          "expected": "share_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Entry Type",
+          "expected": "transaction_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Comm %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Agent Name",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 19,
+      "detected": 19
+    },
+    {
+      "file": "bdx_08.csv",
+      "columns": 31,
+      "correct": 19,
+      "accuracy": 0.613,
+      "wrong": [
+        {
+          "column": "Claims Made / Occurrence",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Band",
+          "expected": "risk_size_group",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Mail State",
+          "expected": "insured_state",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Net to Carrier",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Agent Name",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Mail Zip",
+          "expected": "insured_postal_code",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Orig Ccy",
+          "expected": "currency",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Underlying Limit",
+          "expected": "attachment",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Position",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "SI (Orig)",
+          "expected": "sum_insured",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Entry Type",
+          "expected": "transaction_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Written Prem",
+          "expected": "gross_premium",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 26,
+      "detected": 26
+    },
+    {
+      "file": "bdx_09.csv",
+      "columns": 28,
+      "correct": 21,
+      "accuracy": 0.75,
+      "wrong": [
+        {
+          "column": "CUR",
+          "expected": "currency",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "DED AMT",
+          "expected": "deductible",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "ENTRY TYPE",
+          "expected": "transaction_type",
+          "got": "transaction_date",
+          "confidence": 0.8
+        },
+        {
+          "column": "WRITTEN LINE",
+          "expected": "share_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "EACH OCC LIMIT",
+          "expected": "limit",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "SI (ORIG)",
+          "expected": "sum_insured",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "POLICY EFFECTIVE",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 25,
+      "detected": 25
+    },
+    {
+      "file": "bdx_10.csv",
+      "columns": 30,
+      "correct": 22,
+      "accuracy": 0.733,
+      "wrong": [
+        {
+          "column": "Claims Made / Occurrence",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Position",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Mail State",
+          "expected": "insured_state",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Acq Cost",
+          "expected": "commission_amount",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "NWP",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Eff Date",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Movement",
+          "expected": "transaction_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Trans Date",
+          "expected": "transaction_date",
+          "got": "transaction_type",
+          "confidence": 0.8
+        }
+      ],
+      "injected_errors": 27,
+      "detected": 27
+    },
+    {
+      "file": "bdx_11.csv",
+      "columns": 32,
+      "correct": 19,
+      "accuracy": 0.594,
+      "wrong": [
+        {
+          "column": "WRITTEN LINE",
+          "expected": "share_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "POLICY FORM",
+          "expected": "claims_basis",
+          "got": "policy_number",
+          "confidence": 0.8
+        },
+        {
+          "column": "POLICYID",
+          "expected": "policy_number",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "COMMISSION",
+          "expected": "commission_amount",
+          "got": "commission_pct",
+          "confidence": 1.0
+        },
+        {
+          "column": "BAND",
+          "expected": "risk_size_group",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "POLICY STATUS (N/R)",
+          "expected": "new_renewal",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "EACH OCC LIMIT",
+          "expected": "limit",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "TRANS DATE",
+          "expected": "transaction_date",
+          "got": "transaction_type",
+          "confidence": 0.8
+        },
+        {
+          "column": "BALANCE DUE",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "PROGRAM TYPE",
+          "expected": "account_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "ENTRY TYPE",
+          "expected": "transaction_type",
+          "got": "transaction_date",
+          "confidence": 0.8
+        },
+        {
+          "column": "P/X",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "COMM %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 30,
+      "detected": 30
+    },
+    {
+      "file": "bdx_12.csv",
+      "columns": 33,
+      "correct": 22,
+      "accuracy": 0.667,
+      "wrong": [
+        {
+          "column": "Commission",
+          "expected": "commission_amount",
+          "got": "commission_pct",
+          "confidence": 1.0
+        },
+        {
+          "column": "P/X",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "SIC Code",
+          "expected": "industry",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Account Segment",
+          "expected": "account_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Line",
+          "expected": "coverage_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Entry Type",
+          "expected": "transaction_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Basis of Cover",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "NWP",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Ded Amt",
+          "expected": "deductible",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Acq Cost %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Retail Agent",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 25,
+      "detected": 25
+    },
+    {
+      "file": "bdx_13.csv",
+      "columns": 29,
+      "correct": 20,
+      "accuracy": 0.69,
+      "wrong": [
+        {
+          "column": "Rating Exposure",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Eff Date",
+          "expected": "inception_date",
+          "got": "expiry_date",
+          "confidence": 0.75
+        },
+        {
+          "column": "Risk State",
+          "expected": "insured_state",
+          "got": "risk_size",
+          "confidence": 0.74
+        },
+        {
+          "column": "Rating Unit",
+          "expected": "risk_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Form",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Agent Name",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Expiration",
+          "expected": "expiry_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "SIC Code",
+          "expected": "industry",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Acq Cost %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 29,
+      "detected": 29
+    },
+    {
+      "file": "bdx_14.csv",
+      "columns": 34,
+      "correct": 25,
+      "accuracy": 0.735,
+      "wrong": [
+        {
+          "column": "P/X",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "ACCOUNTING DATE",
+          "expected": "transaction_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "NET TO CARRIER",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "MAIL ZIP",
+          "expected": "insured_postal_code",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "BAND",
+          "expected": "risk_size_group",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "TAXES & FEES",
+          "expected": "tax_amount",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "EXP BASE",
+          "expected": "risk_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "XS POINT",
+          "expected": "attachment",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "EXPOSURE VALUE",
+          "expected": "risk_size",
+          "got": "risk_basis",
+          "confidence": 0.81
+        }
+      ],
+      "injected_errors": 32,
+      "detected": 32
+    },
+    {
+      "file": "bdx_15.csv",
+      "columns": 32,
+      "correct": 23,
+      "accuracy": 0.719,
+      "wrong": [
+        {
+          "column": "Retail Agent",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "XS Point",
+          "expected": "attachment",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Product",
+          "expected": "coverage_type",
+          "got": "broker_name",
+          "confidence": 0.8
+        },
+        {
+          "column": "Written Line",
+          "expected": "share_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "CUR",
+          "expected": "currency",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "NWP",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Trans Date",
+          "expected": "transaction_date",
+          "got": "transaction_type",
+          "confidence": 0.8
+        },
+        {
+          "column": "Rating Exposure",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Txn",
+          "expected": "transaction_type",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 25,
+      "detected": 25
+    },
+    {
+      "file": "bdx_16.xlsx",
+      "columns": 34,
+      "correct": 23,
+      "accuracy": 0.676,
+      "wrong": [
+        {
+          "column": "Position",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Rating Exposure",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Status (N/R)",
+          "expected": "new_renewal",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Ded Amt",
+          "expected": "deductible",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Acq Cost %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "SIC Code",
+          "expected": "industry",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Effective",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Brokerage",
+          "expected": "commission_amount",
+          "got": "commission_pct",
+          "confidence": 1.0
+        },
+        {
+          "column": "Wholesaler",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Written Line",
+          "expected": "share_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Taxes & Fees",
+          "expected": "tax_amount",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 29,
+      "detected": 29
+    },
+    {
+      "file": "bdx_17.csv",
+      "columns": 33,
+      "correct": 23,
+      "accuracy": 0.697,
+      "wrong": [
+        {
+          "column": "PRODUCT",
+          "expected": "coverage_type",
+          "got": "broker_name",
+          "confidence": 0.8
+        },
+        {
+          "column": "CUR",
+          "expected": "currency",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "POLICY EFFECTIVE",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "RATING UNIT",
+          "expected": "risk_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "RATING EXPOSURE",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "ACCOUNTING DATE",
+          "expected": "transaction_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "COMM %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "POLICY FORM",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "WHOLESALER",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "BROKERAGE",
+          "expected": "commission_amount",
+          "got": "commission_pct",
+          "confidence": 1.0
+        }
+      ],
+      "injected_errors": 28,
+      "detected": 28
+    },
+    {
+      "file": "bdx_18.csv",
+      "columns": 31,
+      "correct": 22,
+      "accuracy": 0.71,
+      "wrong": [
+        {
+          "column": "Net to Carrier",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Acq Cost %",
+          "expected": "commission_pct",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Basis of Cover",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Each Occ Limit",
+          "expected": "limit",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Program Type",
+          "expected": "account_type",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Txn Dt",
+          "expected": "transaction_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Agent Name",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Rating Exposure",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "XS Point",
+          "expected": "attachment",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 28,
+      "detected": 28
+    },
+    {
+      "file": "bdx_19.csv",
+      "columns": 31,
+      "correct": 25,
+      "accuracy": 0.806,
+      "wrong": [
+        {
+          "column": "XS Point",
+          "expected": "attachment",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Claims Made / Occurrence",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Orig Ccy",
+          "expected": "currency",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Eff Date",
+          "expected": "inception_date",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Policy Status (N/R)",
+          "expected": "new_renewal",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Mail State",
+          "expected": "insured_state",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 24,
+      "detected": 24
+    },
+    {
+      "file": "bdx_20.csv",
+      "columns": 29,
+      "correct": 22,
+      "accuracy": 0.759,
+      "wrong": [
+        {
+          "column": "Risk State",
+          "expected": "insured_state",
+          "got": "risk_size",
+          "confidence": 0.74
+        },
+        {
+          "column": "Retail Agent",
+          "expected": "broker_name",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Written Prem",
+          "expected": "gross_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "P/X",
+          "expected": "primary_excess",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Exposure Value",
+          "expected": "risk_size",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Balance Due",
+          "expected": "net_premium",
+          "got": null,
+          "confidence": 0.0
+        },
+        {
+          "column": "Claims Made / Occurrence",
+          "expected": "claims_basis",
+          "got": null,
+          "confidence": 0.0
+        }
+      ],
+      "injected_errors": 23,
+      "detected": 23
+    }
+  ]
+}

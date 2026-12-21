@@ -1,0 +1,151 @@
+{
+  "file": "bdx_12.csv",
+  "date_format": "%Y-%m-%d",
+  "mapping": {
+    "Pol Ref": "policy_number",
+    "Name of Insured": "insured_name",
+    "Entry Type": "transaction_type",
+    "NEW_RENEWAL_IND": "new_renewal",
+    "Entry Date": "transaction_date",
+    "Period From": "inception_date",
+    "Expiry": "expiry_date",
+    "Line": "coverage_type",
+    "Basis of Cover": "claims_basis",
+    "P/X": "primary_excess",
+    "Limit": "limit",
+    "Attach Pt": "attachment",
+    "Ded Amt": "deductible",
+    "Share": "share_pct",
+    "SIC Code": "industry",
+    "Exposure Basis": "risk_basis",
+    "Exposure Amt": "risk_size",
+    "Exposure Band": "risk_size_group",
+    "Account Segment": "account_type",
+    "Address 1": "insured_address",
+    "Insd State": "insured_state",
+    "Zip5": "insured_postal_code",
+    "Currency": "currency",
+    "Premium (100%)": "gross_premium",
+    "Territory": "country",
+    "NWP": "net_premium",
+    "Retail Agent": "broker_name",
+    "Total Insured Value": "sum_insured",
+    "Acq Cost %": "commission_pct",
+    "Commission": "commission_amount",
+    "UMR": null,
+    "Created By": null,
+    "Binder Ref": null
+  },
+  "injected_errors": [
+    {
+      "rule": "expiry_before_inception",
+      "row": 62,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 53,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 44,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "expiry_before_inception",
+      "row": 67,
+      "hint": "day_month_swapped"
+    },
+    {
+      "rule": "invalid_currency",
+      "row": 43
+    },
+    {
+      "rule": "net_premium_mismatch",
+      "row": 29
+    },
+    {
+      "rule": "net_premium_mismatch",
+      "row": 67
+    },
+    {
+      "rule": "negative_premium",
+      "row": 60
+    },
+    {
+      "rule": "missing_required",
+      "row": 36,
+      "field": "gross_premium"
+    },
+    {
+      "rule": "missing_required",
+      "row": 70,
+      "field": "gross_premium"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 72,
+      "field": "limit"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 6,
+      "field": "insured_address"
+    },
+    {
+      "rule": "placeholder_value",
+      "row": 44,
+      "field": "risk_basis"
+    },
+    {
+      "rule": "mixed_date_format",
+      "row": 52
+    },
+    {
+      "rule": "invalid_state",
+      "row": 48
+    },
+    {
+      "rule": "postal_code_lost_leading_zero",
+      "row": 48
+    },
+    {
+      "rule": "postal_code_lost_leading_zero",
+      "row": 66
+    },
+    {
+      "rule": "share_pct_out_of_range",
+      "row": 17
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 28
+    },
+    {
+      "rule": "transaction_type_conflict",
+      "row": 27
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 56
+    },
+    {
+      "rule": "attachment_inconsistent",
+      "row": 43
+    },
+    {
+      "rule": "invalid_choice",
+      "row": 53,
+      "field": "claims_basis"
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 73
+    },
+    {
+      "rule": "duplicate_row",
+      "row": 74
+    }
+  ]
+}
