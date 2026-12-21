@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel
 
-from . import llm, reports, storage
+from . import engine, llm, reports, storage
 from .parsing import read_table
 from .schema import FIELDS_BY_NAME, STANDARD_SCHEMA
 from .validation import group_issues, validate
@@ -30,7 +30,13 @@ app.add_middleware(
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "model": llm.MODEL}
+    return {"ok": True}
+
+
+@app.get("/api/ai")
+def ai_status():
+    """Whether Claude mode can be offered. The built-in rules never need it."""
+    return {"available": llm.ai_available(), "model": llm.MODEL, "setting": llm.AI_SETTING}
 
 
 @app.get("/api/schema")
@@ -40,7 +46,7 @@ def schema():
 
 
 @app.post("/api/uploads")
-async def upload(file: UploadFile = File(...), mga: Optional[str] = Form(None)):
+async def upload(file: UploadFile = File(...), mga: Optional[str] = Form(None), use_ai: bool = Form(False)):
     content = await file.read()
     if len(content) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "File is larger than 20 MB.")
@@ -53,7 +59,7 @@ async def upload(file: UploadFile = File(...), mga: Optional[str] = Form(None)):
 
     mga = (mga or "").strip()
     template = storage.get_template(mga)
-    mappings, engine, ai_error = llm.propose_mapping(df, template)
+    mappings, used, ai_error = engine.propose_mapping(df, template, use_ai)
     upload_id = storage.new_upload({"filename": file.filename, "mga": mga, "df": df})
     return {
         "upload_id": upload_id,
@@ -63,16 +69,17 @@ async def upload(file: UploadFile = File(...), mga: Optional[str] = Form(None)):
         "columns": list(df.columns),
         "preview": df.head(8).to_dict(orient="records"),
         "mappings": mappings,
-        "engine": engine,
+        "engine": used,
         "ai_error": ai_error,
         "template_used": bool(template),
-        "review_threshold": llm.REVIEW_THRESHOLD,
+        "review_threshold": engine.REVIEW_THRESHOLD,
     }
 
 
 class ValidateRequest(BaseModel):
     mapping: Dict[str, Optional[str]]  # source column -> standard field, or null for unmapped
     save_template: bool = True
+    use_ai: bool = False
 
 
 @app.post("/api/uploads/{upload_id}/validate")
@@ -95,7 +102,7 @@ def run_validation(upload_id: str, body: ValidateRequest):
 
     result = validate(df, field_to_col)
     groups = group_issues(result["issues"])
-    summary, summary_engine, summary_error = llm.summarize_issues(groups, result["stats"])
+    summary, summary_engine, summary_error = engine.summarize(groups, result["stats"], body.use_ai)
     by_id = {g["group_id"]: g for g in summary["groups"]}
     for i, g in enumerate(groups):
         g["explanation"] = by_id.get(i, {}).get("explanation")

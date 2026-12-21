@@ -16,7 +16,7 @@ export type Mapping = {
   target_field: string | null;
   confidence: number;
   reason: string;
-  source: "claude" | "heuristic" | "template";
+  source: "rules" | "claude" | "template";
   samples: string[];
   needs_review: boolean;
 };
@@ -29,7 +29,7 @@ export type UploadResult = {
   columns: string[];
   preview: Record<string, string>[];
   mappings: Mapping[];
-  engine: "claude" | "heuristic" | "template";
+  engine: "rules" | "claude" | "template";
   ai_error: string | null;
   template_used: boolean;
   review_threshold: number;
@@ -90,14 +90,21 @@ async function handle<T>(res: Response): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export type AiStatus = { available: boolean; model: string; setting: string };
+
+export async function getAiStatus(): Promise<AiStatus> {
+  return handle(await fetch(`${API_URL}/api/ai`));
+}
+
 export async function getSchema(): Promise<SchemaField[]> {
   return handle(await fetch(`${API_URL}/api/schema`));
 }
 
-export async function uploadFile(file: File, mga: string): Promise<UploadResult> {
+export async function uploadFile(file: File, mga: string, useAi: boolean): Promise<UploadResult> {
   const form = new FormData();
   form.append("file", file);
   if (mga) form.append("mga", mga);
+  form.append("use_ai", String(useAi));
   return handle(await fetch(`${API_URL}/api/uploads`, { method: "POST", body: form }));
 }
 
@@ -105,12 +112,13 @@ export async function runValidation(
   uploadId: string,
   mapping: Record<string, string | null>,
   saveTemplate: boolean,
+  useAi: boolean,
 ): Promise<ValidationResult> {
   return handle(
     await fetch(`${API_URL}/api/uploads/${uploadId}/validate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mapping, save_template: saveTemplate }),
+      body: JSON.stringify({ mapping, save_template: saveTemplate, use_ai: useAi }),
     }),
   );
 }

@@ -1,7 +1,7 @@
 """Score column mapping (and error detection) against the synthetic answer keys.
 
-    python eval/run_eval.py --engine heuristic     # offline fuzzy baseline, free
-    python eval/run_eval.py --engine claude        # calls the Claude API once per file
+    python eval/run_eval.py --engine rules         # built-in mapper, free
+    python eval/run_eval.py --engine claude        # optional: calls the Claude API once per file
 
 Mapping accuracy counts every source column, decoys included: a decoy is right
 only if it is left unmapped. Writes eval/results/<engine>.json.
@@ -15,14 +15,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from app import llm  # noqa: E402
+from app import engine, llm  # noqa: E402
+from app.rules_mapper import column_samples, rule_map_columns  # noqa: E402
 from app.parsing import read_table  # noqa: E402
 from app.validation import validate  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--engine", choices=["heuristic", "claude"], default="heuristic")
+    ap.add_argument("--engine", choices=["rules", "claude"], default="rules")
     ap.add_argument("--data", default=str(ROOT / "eval" / "data"))
     args = ap.parse_args()
 
@@ -35,19 +36,17 @@ def main():
     for tf in files:
         truth = json.loads(tf.read_text())
         df = read_table(truth["file"], (tf.parent / truth["file"]).read_bytes())
-        samples = llm.column_samples(df)
         if args.engine == "claude":
-            proposed = llm.llm_map_columns(samples)
+            proposed = engine.resolve_conflicts(llm.llm_map_columns(column_samples(df)))
         else:
-            proposed = llm.heuristic_map_columns(samples)
-        proposed = llm.resolve_conflicts(proposed)
+            proposed = rule_map_columns(df)
 
         correct, wrong = 0, []
         for m in proposed:
             expected = truth["mapping"][m["source_column"]]
             ok = m["target_field"] == expected
             correct += ok
-            auto = m["confidence"] >= llm.REVIEW_THRESHOLD
+            auto = m["confidence"] >= engine.REVIEW_THRESHOLD
             totals["auto"] += auto
             totals["auto_correct"] += auto and ok
             totals["review"] += not auto

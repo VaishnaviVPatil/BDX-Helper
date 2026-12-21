@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   exportUrl,
+  getAiStatus,
   getSchema,
   runValidation,
   uploadFile,
+  type AiStatus,
   type IssueGroup,
   type Mapping,
   type SchemaField,
@@ -24,18 +26,23 @@ export default function Workbench() {
   const [result, setResult] = useState<ValidationResult | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [ai, setAi] = useState<AiStatus | null>(null);
+  const [useAi, setUseAi] = useState(false);
 
   useEffect(() => {
     getSchema()
       .then(setSchema)
       .catch(() => setError("Can't reach the API. Is the backend running on port 8000?"));
+    getAiStatus()
+      .then(setAi)
+      .catch(() => setAi(null));
   }, []);
 
   async function onUpload(file: File, mga: string) {
     setError(null);
-    setBusy("Reading the file and proposing a mapping…");
+    setBusy(useAi ? "Reading the file and asking Claude for a mapping…" : "Reading the file and matching columns…");
     try {
-      const res = await uploadFile(file, mga);
+      const res = await uploadFile(file, mga, useAi);
       setUpload(res);
       setMapping(Object.fromEntries(res.mappings.map((m) => [m.source_column, m.target_field])));
       setConfirmed({});
@@ -51,9 +58,9 @@ export default function Workbench() {
   async function onValidate(saveTemplate: boolean) {
     if (!upload) return;
     setError(null);
-    setBusy("Validating every row and summarising the issues…");
+    setBusy(useAi ? "Validating every row; Claude is explaining the issues…" : "Validating every row…");
     try {
-      setResult(await runValidation(upload.upload_id, mapping, saveTemplate));
+      setResult(await runValidation(upload.upload_id, mapping, saveTemplate, useAi));
       setStep("results");
     } catch (e) {
       setError((e as Error).message);
@@ -81,7 +88,12 @@ export default function Workbench() {
           {busy}
         </div>
       )}
-      {step === "upload" && <UploadStep disabled={!!busy} onUpload={onUpload} />}
+      {step === "upload" && (
+        <>
+          <UploadStep disabled={!!busy} onUpload={onUpload} />
+          <AiToggle ai={ai} useAi={useAi} onChange={setUseAi} />
+        </>
+      )}
       {step === "map" && upload && (
         <MappingStep
           upload={upload}
@@ -94,6 +106,7 @@ export default function Workbench() {
             setConfirmed((c) => ({ ...c, [col]: true }));
           }}
           onConfirm={(col) => setConfirmed((c) => ({ ...c, [col]: true }))}
+          onConfirmAll={(cols) => setConfirmed((c) => ({ ...c, ...Object.fromEntries(cols.map((col) => [col, true])) }))}
           onValidate={onValidate}
           onBack={reset}
         />
@@ -203,6 +216,7 @@ function MappingStep({
   disabled,
   onChange,
   onConfirm,
+  onConfirmAll,
   onValidate,
   onBack,
 }: {
@@ -213,6 +227,7 @@ function MappingStep({
   disabled: boolean;
   onChange: (col: string, field: string | null) => void;
   onConfirm: (col: string) => void;
+  onConfirmAll: (cols: string[]) => void;
   onValidate: (saveTemplate: boolean) => void;
   onBack: () => void;
 }) {
@@ -233,16 +248,16 @@ function MappingStep({
         <p className="text-sm text-stone-600">
           <span className="font-medium text-stone-900">{upload.filename}</span> · {upload.rows} rows ·{" "}
           {upload.columns.length} columns · mapped by{" "}
-          {upload.engine === "claude" ? "Claude" : upload.engine === "template" ? "saved template" : "fuzzy matching"}
+          {upload.engine === "claude" ? "Claude" : upload.engine === "template" ? "saved template" : "built-in rules"}
         </p>
         <button onClick={onBack} className="text-sm text-stone-500 underline-offset-2 hover:underline">
           Upload a different file
         </button>
       </div>
-      {upload.engine === "heuristic" && (
+      {upload.ai_error && (
         <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Claude wasn&apos;t reachable, so these mappings come from simple header matching. Check them carefully.
-          {upload.ai_error && <span className="mt-1 block font-mono text-xs opacity-70">{upload.ai_error}</span>}
+          The Claude call failed, so these mappings come from the built-in rules instead.
+          <span className="mt-1 block font-mono text-xs opacity-70">{upload.ai_error}</span>
         </div>
       )}
 
@@ -341,6 +356,14 @@ function MappingStep({
           )}
         </div>
         <div className="flex items-center gap-4">
+          {pending.length > 0 && (
+            <button
+              onClick={() => onConfirmAll(pending.map((m) => m.source_column))}
+              className="rounded-md border border-amber-400 px-3 py-2 text-sm text-amber-900 hover:bg-amber-50"
+            >
+              Confirm all {pending.length} remaining
+            </button>
+          )}
           {upload.mga && (
             <label className="flex items-center gap-2 text-sm text-stone-600">
               <input type="checkbox" checked={saveTemplate} onChange={(e) => setSaveTemplate(e.target.checked)} />
@@ -394,7 +417,8 @@ function ResultsStep({
 
       <div className="rounded-lg border border-stone-200 bg-white p-5">
         <div className="mb-1 text-xs uppercase tracking-wide text-stone-500">
-          Summary · {result.summary_engine === "claude" ? "written by Claude" : "rules only (Claude not reachable)"}
+          Summary · {result.summary_engine === "claude" ? "written by Claude" : "built-in explanations"}
+          {result.ai_error && " (Claude call failed)"}
         </div>
         <p className="text-sm leading-relaxed">{result.overview}</p>
         {result.template_saved && (
@@ -545,5 +569,32 @@ function CdeCompleteness({ schema, completeness }: { schema: SchemaField[]; comp
         })}
       </div>
     </div>
+  );
+}
+
+function AiToggle({ ai, useAi, onChange }: { ai: AiStatus | null; useAi: boolean; onChange: (v: boolean) => void }) {
+  const available = !!ai?.available;
+  return (
+    <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-stone-200 bg-white px-5 py-4">
+      <div className="text-sm">
+        <div className="font-medium">
+          Checking mode: {useAi && available ? "built-in rules + Claude AI" : "built-in rules (free)"}
+        </div>
+        <p className="mt-0.5 text-stone-500">
+          {available
+            ? "Every check runs in code. Turn on Claude to have AI propose the column mapping and write the issue explanations; this uses API credits."
+            : "Every check runs in code, with no AI and no credits needed. Claude can be switched on here once Claude API credentials are set up on the server."}
+        </p>
+      </div>
+      <label className={`flex items-center gap-2 text-sm ${available ? "" : "cursor-not-allowed opacity-50"}`}>
+        <input
+          type="checkbox"
+          disabled={!available}
+          checked={useAi && available}
+          onChange={(e) => onChange(e.target.checked)}
+        />
+        Use Claude AI{ai?.model && available ? ` (${ai.model})` : ""}
+      </label>
+    </section>
   );
 }

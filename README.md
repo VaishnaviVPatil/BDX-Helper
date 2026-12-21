@@ -1,6 +1,17 @@
 # BDX Copilot
 
-BDX Copilot turns messy insurance bordereaux into clean, validated data in minutes. An LLM maps unfamiliar columns to a standard schema, a rules engine catches every data issue, and an AI summary explains the fixes. Built with Next.js, FastAPI, pandas and the Claude API.
+BDX Copilot turns messy insurance bordereaux into clean, validated data in minutes. Unfamiliar columns are mapped to a standard schema, a rules engine catches every data issue, and each issue comes with a plain-English fix. Everything runs on built-in rules for free; Claude AI can be switched on for mapping and explanations. Built with Next.js, FastAPI, pandas and (optionally) the Claude API.
+
+## Two modes
+
+| | Built-in rules (default, free) | Claude AI (optional) |
+|---|---|---|
+| Column mapping | Header matching plus content checks (dates, numbers, state codes, ZIPs, CM/OCC, P/X…) | Claude proposes the mapping with a confidence score and reason |
+| Validation | Rules engine | Rules engine (always; the AI never decides validity) |
+| Issue explanations | Rule-specific text with the diagnosis and an example row | Claude writes the explanation and suggested fix |
+| Needs | Nothing | Claude API credentials and credits |
+
+The "Use Claude AI" toggle appears enabled only when the server has Claude credentials. If a Claude call fails (no credits, network), that step falls back to the built-in rules. Set `BDX_AI=off` to hide AI entirely.
 
 ## The problem
 
@@ -9,12 +20,12 @@ MGAs send carriers premium and claims bordereaux every month, each with its own 
 ## What it does
 
 1. **Upload** a CSV or Excel premium bordereau.
-2. **AI column mapping.** Claude proposes how each source column maps to the standard schema, with a confidence score and a one-line reason. It reads sample values as well as headers. Mappings under 80% confidence need a click to confirm before validation can run.
+2. **Column mapping.** Each source column is matched to the standard schema with a confidence score and a one-line reason, using both the header and the column's contents. Mappings under 80% confidence need a click to confirm before validation can run.
 3. **Validation engine.** Deterministic pandas rules check every row in three passes (see [Critical data elements](#critical-data-elements-cdes) below):
    - **Raw format:** missing values, placeholders posing as values (`N/A`, `TBC`, `-`), unreadable dates, dates in a different format from the rest of the file, files whose dates could be day-first or month-first, non-numbers, shorthand amounts (`1M`, `500K`), currency, USPS state and ZIP codes (including ZIPs that lost their leading zero in Excel), NAICS/SIC code length, and allowed values for every coded field.
    - **Cross-field logic:** expiration before effective date (with day/month-swap diagnosis), policy term, transaction date in the future or after expiration, transaction type vs New / Renewal, attachment vs primary/excess, deductible vs limit, share %, negative amounts and premiums, commission and net-premium arithmetic.
    - **File level:** unmapped required fields, duplicate rows and policies, control totals per currency, and completeness per required field.
-4. **AI issue summary.** Issues are grouped by rule, and Claude explains each group in plain English with a likely fix, e.g. *"6 rows have expiry before inception; the day and month look swapped."*
+4. **Issue summary.** Issues are grouped by rule and field, and each group is explained in plain English with a likely fix, e.g. *"6 rows: expiration date before effective date. The day and month look swapped."*
 5. **Export** a cleaned file in the standard schema (with a `row_status` column), the issue list as CSV, and a PDF validation report.
 
 ## Critical data elements (CDEs)
@@ -65,7 +76,8 @@ Also required: policy number, insured name, transaction type, currency and gross
 
 | Mapper | Mapping accuracy | Accuracy of auto-accepted mappings | Sent to human review |
 |---|---|---|---|
-| Fuzzy header matching (offline baseline) | 69.3% | 94.4% | 51.2% |
+| Header-only fuzzy matching (first version) | 69.3% | 94.4% | 51.2% |
+| Built-in rules mapper (headers + contents) | 92.9% | 98.7% | 37.5% |
 | Claude (`claude-opus-5-6`) | *run `python eval/run_eval.py --engine claude`* | | |
 
 Mapping accuracy counts every source column; a decoy column scores as correct only if it is left unmapped. The rules engine detects 100% of the injected errors. That number checks the rules against errors written by the same author, so treat it as a regression test rather than a benchmark.
@@ -87,13 +99,13 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-Without credentials the app still runs, using the offline fallbacks.
+Without credentials the app runs fully on the built-in rules. The `ant auth login` step is only needed for Claude mode.
 
 ```bash
 cd backend
 .venv/bin/python -m pytest                                   # unit tests for the rules
 .venv/bin/python scripts/generate_synthetic.py --files 20     # writes eval/data/
-.venv/bin/python eval/run_eval.py --engine heuristic          # free
+.venv/bin/python eval/run_eval.py --engine rules              # free
 .venv/bin/python eval/run_eval.py --engine claude             # one API call per file
 ```
 
@@ -106,7 +118,10 @@ backend/
   app/schema.py        standard premium bordereau schema
   app/parsing.py       file loading, date-format detection, messy-number parsing
   app/validation.py    deterministic rules, grouping, control totals
-  app/llm.py           Claude mapping + summary (structured outputs) and offline fallbacks
+  app/rules_mapper.py  built-in column mapper (headers + contents)
+  app/explain.py       built-in issue explanations
+  app/llm.py           optional Claude mapping + summary (structured outputs)
+  app/engine.py        picks rules or Claude, falls back to rules
   app/reports.py       cleaned CSV, issues CSV, PDF report
   app/storage.py       upload sessions + per-MGA templates
   app/main.py          FastAPI routes
